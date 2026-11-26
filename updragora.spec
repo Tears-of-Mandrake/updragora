@@ -1,5 +1,5 @@
 Name:           updragora
-Version:        0.1.2
+Version:        0.2.0
 Release:        1
 Summary:        Modern system updater and package manager for OpenMandriva
 Group:          System/Configuration/Packaging
@@ -67,6 +67,22 @@ install -Dm644 up-to-date.png %{buildroot}%{_datadir}/%{name}/up-to-date.png
 %{_datadir}/icons/hicolor/256x256/apps/updragora.png
 
 %changelog
+* Sun Nov 02 2026 Tears of Mandrake <tears-of-mandrake> 0.2.0-1
+- Flatpak/Flathub support: basic mode (searchable table with
+  checkboxes, matching the Install/Remove tabs) and advanced mode
+  (graphical store with application icons and a dedicated app page
+  with description, logo and screenshots)
+
+* Sun Oct 26 2026 Tears of Mandrake <tears-of-mandrake> 0.1.3.1-1
+- Bugfix: checking for updates always reported the system as up to
+  date; restore the pre-0.1.3 check behavior while keeping the
+  detailed error log dialog with --allowerasing/--exclude and retry
+
+* Fri Oct 17 2026 Tears of Mandrake <tears-of-mandrake> 0.1.3-1
+- Every update check cleans the dnf cache and refreshes metadata
+- Show a detailed, copyable error log dialog when checking for
+  updates fails
+
 * Sun Sep 06 2026 Tears of Mandrake <tears-of-mandrake> 0.1.1-1
 - Add clean cache & refresh button in the update module
 - Fix selective updates from the Install tab
