@@ -12,6 +12,7 @@ from updragora.core.i18n import _
 from updragora.gtk.flatpak_page import FlatpakPage
 from updragora.gtk.packages_page import PackagesPage
 from updragora.gtk.preferences import PreferencesWindow
+from updragora.gtk.snow import SnowOverlay
 from updragora.gtk.update_page import UpdatePage
 
 
@@ -73,7 +74,12 @@ class MainWindow(Adw.ApplicationWindow):
         self.add_breakpoint(breakpoint_)
         toolbar.add_bottom_bar(switcher_bar)
 
-        self.toast_overlay.set_child(toolbar)
+        # festive snow (Dec 24 - Jan 6) above all pages, click-through
+        snow_host = Gtk.Overlay()
+        snow_host.set_child(toolbar)
+        snow_host.add_overlay(SnowOverlay())
+
+        self.toast_overlay.set_child(snow_host)
         self.set_content(self.toast_overlay)
 
     def _on_page_changed(self, *args):
