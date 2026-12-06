@@ -8,6 +8,7 @@ from gi.repository import Adw, Gtk
 
 from updragora.core.config import config
 from updragora.core.i18n import _, LANGUAGES
+from updragora.gtk.snow import is_snow_season, snow_count, snow_speed
 
 THEMES = ["system", "light", "dark"]
 THEME_LABELS = {"system": "System", "light": "Light", "dark": "Dark"}
@@ -76,6 +77,39 @@ class PreferencesWindow(Adw.PreferencesWindow):
         updates.add(refresh_row)
         page.add(updates)
 
+        # --- Festive season (only while it is snowing) -----------------------
+        if is_snow_season():
+            festive = Adw.PreferencesGroup(
+                title=_("Festive season"),
+                description=_("Settings for the snowfall shown in the "
+                              "application window"))
+            count_row = Adw.SpinRow(
+                title=_("Number of snowflakes"),
+                adjustment=Gtk.Adjustment(lower=10, upper=400,
+                                          step_increment=10,
+                                          page_increment=50,
+                                          value=snow_count()))
+            count_row.connect("notify::value", self._on_snow_count_changed)
+            festive.add(count_row)
+
+            speed_row = Adw.ActionRow(title=_("Snowfall speed"))
+            speed_scale = Gtk.Scale(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                adjustment=Gtk.Adjustment(lower=0.2, upper=3.0,
+                                          step_increment=0.1,
+                                          page_increment=0.5,
+                                          value=snow_speed()),
+                draw_value=True, digits=1, hexpand=True,
+                width_request=200, valign=Gtk.Align.CENTER)
+            for mark, label in ((0.5, _("Slow")), (1.0, "1×"),
+                                (2.0, _("Fast"))):
+                speed_scale.add_mark(mark, Gtk.PositionType.BOTTOM, label)
+            speed_scale.connect("value-changed",
+                                self._on_snow_speed_changed)
+            speed_row.add_suffix(speed_scale)
+            festive.add(speed_row)
+            page.add(festive)
+
         self.add(page)
 
     def _on_theme_changed(self, row, *args):
@@ -88,3 +122,9 @@ class PreferencesWindow(Adw.PreferencesWindow):
 
     def _on_refresh_changed(self, row, *args):
         config.set("refresh_metadata", row.get_active())
+
+    def _on_snow_count_changed(self, row, *args):
+        config.set("snow_count", int(row.get_value()))
+
+    def _on_snow_speed_changed(self, scale, *args):
+        config.set("snow_speed", round(scale.get_value(), 2))

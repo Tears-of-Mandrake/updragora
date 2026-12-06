@@ -4,6 +4,8 @@ Used by the update, install and remove pages so the whole application
 behaves and looks consistent while dnf is working.
 """
 
+import re
+
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -12,6 +14,7 @@ from gi.repository import Adw, GLib, Gtk, Pango
 
 from updragora.core.backend import TransactionRunner
 from updragora.core.i18n import _
+from updragora.gtk.snow import wrap_with_snow
 
 ACTION_LABELS = {
     "Downloading": "Downloading",
@@ -90,11 +93,15 @@ class TransactionDialog(Adw.Window):
         # Details expander with raw dnf output (exactly what the
         # terminal would show)
         self.details_expander = Gtk.Expander(label=_("Show details"))
-        details_scroll = Gtk.ScrolledWindow(min_content_height=180,
-                                            vexpand=True)
+        details_scroll = Gtk.ScrolledWindow(
+            min_content_height=180, vexpand=True,
+            hscrollbar_policy=Gtk.PolicyType.AUTOMATIC)
         self.details_view = Gtk.TextView(editable=False, monospace=True,
                                          cursor_visible=False)
-        self.details_view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
+        # dnf5 prints wide progress lines ("... B |  01h11m"); do not
+        # wrap them - keep one log line per row and use a smaller font
+        self.details_view.set_wrap_mode(Gtk.WrapMode.NONE)
+        self.details_view.add_css_class("caption")
         details_scroll.set_child(self.details_view)
         self.details_expander.set_child(details_scroll)
         box.append(self.details_expander)
@@ -118,7 +125,7 @@ class TransactionDialog(Adw.Window):
         box.append(button_box)
 
         toolbar.set_content(box)
-        self.set_content(toolbar)
+        self.set_content(wrap_with_snow(toolbar))
         self.connect("close-request", self._on_close_request)
 
         self._runner = TransactionRunner(
@@ -157,8 +164,11 @@ class TransactionDialog(Adw.Window):
         elif ev.phase == "transaction":
             self.speed_label.set_label("")
         if ev.detail_line:
+            # compact dnf5's column padding so progress lines
+            # ("... 100% | 1.2 MiB/s | 24.3 MiB | 00m03s") stay short
+            line = re.sub(r" {3,}", "  ", ev.detail_line.rstrip())
             buf = self.details_view.get_buffer()
-            buf.insert(buf.get_end_iter(), ev.detail_line + "\n")
+            buf.insert(buf.get_end_iter(), line + "\n")
             mark = buf.create_mark(None, buf.get_end_iter(), False)
             self.details_view.scroll_mark_onscreen(mark)
         return False

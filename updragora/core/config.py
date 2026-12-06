@@ -12,6 +12,8 @@ DEFAULTS = {
     "language": "auto",      # "auto", "en", "pl", ...
     "theme": "system",       # "system", "light", "dark"
     "refresh_metadata": True,  # pass --refresh when checking updates
+    "snow_count": 90,        # number of snowflakes (festive season)
+    "snow_speed": 1.0,       # snowfall speed factor (festive season)
 }
 
 

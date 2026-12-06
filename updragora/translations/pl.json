@@ -140,6 +140,12 @@
   "Updates": "Aktualizacje",
   "Refresh repository metadata": "Odświeżaj metadane repozytoriów",
   "Pass --refresh when checking for updates": "Używaj --refresh podczas sprawdzania aktualizacji",
+  "Festive season": "Okres świąteczny",
+  "Settings for the snowfall shown in the application window": "Ustawienia śniegu padającego w oknie aplikacji",
+  "Number of snowflakes": "Liczba płatków śniegu",
+  "Snowfall speed": "Tempo opadania śniegu",
+  "Slow": "Wolno",
+  "Fast": "Szybko",
 
   "About UPDragora": "O programie UPDragora",
   "A modern system updater and package manager for OpenMandriva Linux.": "Nowoczesny program do aktualizacji systemu i zarządzania pakietami dla OpenMandriva Linux.",

@@ -12,7 +12,7 @@ from updragora.core.i18n import _
 from updragora.gtk.flatpak_page import FlatpakPage
 from updragora.gtk.packages_page import PackagesPage
 from updragora.gtk.preferences import PreferencesWindow
-from updragora.gtk.snow import SnowOverlay
+from updragora.gtk.snow import ChristmasLights, SnowOverlay
 from updragora.gtk.update_page import UpdatePage
 
 
@@ -37,6 +37,9 @@ class MainWindow(Adw.ApplicationWindow):
         menu_button = Gtk.MenuButton(icon_name="open-menu-symbolic",
                                      menu_model=menu)
         header.pack_end(menu_button)
+        # Christmas lights in the free header space (Dec 23 - Jan 15)
+        header.pack_start(ChristmasLights(width_request=130))
+        header.pack_end(ChristmasLights(width_request=130))
         toolbar.add_top_bar(header)
 
         # pages
@@ -73,6 +76,8 @@ class MainWindow(Adw.ApplicationWindow):
         breakpoint_.add_setter(header, "title-widget", None)
         self.add_breakpoint(breakpoint_)
         toolbar.add_bottom_bar(switcher_bar)
+        # bottom garland across the whole window (Dec 23 - Jan 15)
+        toolbar.add_bottom_bar(ChristmasLights())
 
         # festive snow (Dec 24 - Jan 6) above all pages, click-through
         snow_host = Gtk.Overlay()
