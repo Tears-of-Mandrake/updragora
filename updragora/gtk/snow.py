@@ -20,8 +20,8 @@ from updragora.core.config import config
 
 DATE_CHECK_INTERVAL = 600          # seconds between calendar checks
 SEASON_START = (12, 1)             # December 1
-SEASON_END = (1, 6)                # January 6
-LIGHTS_START = (12, 23)            # December 23
+SEASON_END = (2, 1)                # February 1
+LIGHTS_START = (12, 15)            # December 15
 LIGHTS_END = (1, 15)               # January 15
 
 
@@ -32,12 +32,12 @@ def _in_season(start, end, today=None):
 
 
 def is_snow_season(today=None):
-    """True between December 1 and January 6 (inclusive), every year."""
+    """True between December 1 and February 1 (inclusive), every year."""
     return _in_season(SEASON_START, SEASON_END, today)
 
 
 def is_lights_season(today=None):
-    """True between December 23 and January 15 (inclusive), every year."""
+    """True between December 15 and January 15 (inclusive), every year."""
     return _in_season(LIGHTS_START, LIGHTS_END, today)
 
 
